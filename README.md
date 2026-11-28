@@ -1,5 +1,7 @@
 # Space Shooter — JavaScript + Lua
 
+**Navegação** · [Estado atual](#estado-atual) · [Executar](#executar) · [Versão alternativa em Lua](#versão-alternativa-em-lua) · [Código e estudo](docs/ENGENHARIA_REVERSA.md)
+
 Protótipo de jogo em navegador usando HTML5 Canvas e JavaScript puro, com uma **segunda versão jogável em Lua/LÖVE2D**.
 
 ## Estado atual
@@ -63,3 +65,9 @@ Projeto experimental em evolução.
 ## Validação e manutenção
 
 Consulte o [guia técnico de validação](docs/GUIA_DE_VALIDACAO.md) antes de alterar o código: ele reúne os comandos, casos de regressão e limites atuais do projeto.
+
+## Código e roteiro de estudo
+
+Como manteria as regras de pontuação das duas versões sincronizadas? O [guia de engenharia reversa](docs/ENGENHARIA_REVERSA.md) reúne o mapa dos módulos e uma pergunta técnica baseada no projeto.
+
+Mantido por [João Junior](https://github.com/juniordev830).

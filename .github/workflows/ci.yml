@@ -21,3 +21,14 @@ jobs:
           node-version: 20
       - run: node --check game.js
       - run: node --test game.test.js
+      - name: Testar o motor LÖVE sem interface gráfica
+        run: |
+          set -eu
+          lua_dir=$(mktemp -d "${RUNNER_TEMP}/space-shooter-lua.XXXXXX")
+          curl --fail --silent --show-error --location --retry 3 \
+            --proto '=https' --proto-redir '=https' \
+            https://www.lua.org/ftp/lua-5.4.9.tar.gz -o "$lua_dir/lua.tar.gz"
+          printf '%s  %s\n' '2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6' "$lua_dir/lua.tar.gz" | sha256sum -c -
+          tar -xzf "$lua_dir/lua.tar.gz" -C "$lua_dir"
+          make -C "$lua_dir/lua-5.4.9" -j2 generic
+          "$lua_dir/lua-5.4.9/src/lua" love2d/test_engine.lua

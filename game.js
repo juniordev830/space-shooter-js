@@ -226,9 +226,19 @@
       if (key === "p" && !event.repeat) togglePause();
     });
     window.addEventListener("keyup", event => keys.delete(event.key.toLowerCase()));
-    window.addEventListener("blur", () => {
+    function clearControls() {
       keys.clear();
       for (const active of Object.values(pointers)) active.clear();
+    }
+
+    window.addEventListener("blur", clearControls);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) return;
+      clearControls();
+      if (!engine.gameOver) {
+        engine.setPaused(true);
+        syncPauseButton();
+      }
     });
 
     let previous = 0;

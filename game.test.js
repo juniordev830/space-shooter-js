@@ -42,7 +42,12 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
     };
   }
   const canvas = { width: 600, height: 400, getContext: () => context };
-  const document = { getElementById: id => id === "gameCanvas" ? canvas : buttons[id] };
+  const visibility = {};
+  const document = {
+    hidden: false,
+    getElementById: id => id === "gameCanvas" ? canvas : buttons[id],
+    addEventListener(event, callback) { visibility[event] = callback; }
+  };
   const frames = [];
   const handlers = {};
   const window = {
@@ -91,6 +96,20 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
   assert.equal(pause.attributes["aria-pressed"], "true");
   buttons["control-restart"].handlers.click();
   assert.equal(pause.attributes["aria-pressed"], "false");
+
+  // Holding a direction across a tab change must not resume that movement.
+  buttons["control-left"].handlers.pointerdown({ pointerId: 2, preventDefault() {} });
+  handlers.keydown({ key: "A" });
+  document.hidden = true;
+  visibility.visibilitychange?.();
+  assert.equal(pause.attributes["aria-pressed"], "true");
+  frames.shift()(1350);
+  document.hidden = false;
+  visibility.visibilitychange?.();
+  assert.equal(pause.attributes["aria-pressed"], "true");
+  pause.handlers.click();
+  frames.shift()(1400);
+  assert.equal(positions.at(-1), positions[0]);
 });
 
 test("player stays within the canvas bounds", () => {

@@ -8,7 +8,7 @@ Protótipo de jogo em navegador usando HTML5 Canvas e JavaScript puro, com uma *
 
 O jogo inclui movimento lateral, disparos com intervalo, inimigos, colisões, pontuação, três vidas e reinício após game over. A dificuldade aumenta gradualmente conforme a pontuação.
 
-Em celulares e tablets, mantenha pressionados os botões de movimento e de disparo na tela. O botão Pausa suspende ou retoma a partida. No teclado, pressione P uma vez para alternar a pausa. O botão Reiniciar começa uma nova partida.
+Em celulares e tablets, mantenha pressionados os botões de movimento e de disparo na tela. O botão Pausa suspende ou retoma a partida. No teclado, pressione P uma vez para alternar a pausa. O botão Reiniciar começa uma nova partida. No navegador, trocar de aba pausa a partida e solta os controles pressionados. Ao voltar, use P ou Pausa para continuar.
 
 ## Executar
 

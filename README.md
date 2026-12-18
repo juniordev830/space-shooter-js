@@ -39,6 +39,34 @@ A primeira linha exige LÖVE2D 11.x. A segunda exige Lua 5.4 e pode ser executad
 - `game.js`: lógica do jogo, controles, atualização e renderização.
 - `game.test.js`: testes automatizados da lógica usando o test runner nativo do Node.js.
 
+## Mapa de arquitetura
+
+```mermaid
+flowchart TD
+  subgraph navegador["Versão web"]
+    Pagina("Canvas e botões<br/>index.html")
+    Js("Controles e renderização<br/>game.js")
+    EngineJs("Simulação JavaScript<br/>GameEngine em game.js")
+  end
+  subgraph desktop["Versão LÖVE2D"]
+    LuaUI("Entrada e desenho<br/>love2d/main.lua")
+    LuaEngine("Simulação Lua<br/>love2d/engine.lua")
+    Arquivo("Recorde local<br/>recorde.txt via LÖVE2D")
+  end
+  Pagina -->|carrega| Js
+  Js -->|atualiza e desenha o estado| EngineJs
+  LuaUI -->|envia ações e lê o estado| LuaEngine
+  LuaUI -->|lê e grava o recorde| Arquivo
+  class Pagina,Js,LuaUI front
+  class EngineJs,LuaEngine model
+  class Arquivo side
+  classDef front fill:#dceafb,stroke:#456d91,color:#122337
+  classDef model fill:#dfefe5,stroke:#41715a,color:#153224
+  classDef side fill:#f5e9d4,stroke:#80663d,color:#332710
+```
+
+A versão web usa [HTML](index.html) e [JavaScript](game.js). A versão desktop usa [a entrada LÖVE2D](love2d/main.lua) e [um motor Lua próprio](love2d/engine.lua). As versões não compartilham código nem recordes. Os testes de lógica rodam em [Node.js](game.test.js) e [Lua](love2d/test_engine.lua), separadamente.
+
 ## Tecnologias
 
 - HTML5 Canvas

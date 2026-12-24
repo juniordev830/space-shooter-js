@@ -8,19 +8,19 @@ Protótipo de jogo em navegador usando HTML5 Canvas e JavaScript puro, com uma *
 
 O jogo inclui movimento lateral, disparos com intervalo, inimigos, colisões, pontuação, três vidas e reinício após game over. A dificuldade aumenta gradualmente conforme a pontuação.
 
-Em celulares e tablets, mantenha pressionados os botões de movimento e de disparo na tela. O botão Pausa suspende ou retoma a partida. No teclado, pressione P uma vez para alternar a pausa. O botão Reiniciar começa uma nova partida. No navegador, trocar de aba pausa a partida e solta os controles pressionados. Ao voltar, use P ou Pausa para continuar.
+Em celulares e tablets, mantenha pressionados os botões de movimento e de disparo na tela. O botão Pausa suspende ou retoma a partida. No teclado, pressione P uma vez para alternar a pausa. O botão Reiniciar começa uma nova partida. No navegador, trocar de aba pausa a partida e solta os controles pressionados. Ao voltar, use P ou Pausa para continuar. Um aviso textual acessível comunica o estado da partida (em andamento, pausada ou encerrada) sem anunciar cada quadro. A pausa fica indisponível após o fim; Reiniciar permanece disponível. A navegação visual da partida ainda depende do canvas.
 
 ## Executar
 
 Abra `index.html` em um navegador moderno. Para desenvolvimento, também é possível usar um servidor HTTP local:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Acesse `http://localhost:8000`.
 
-> **Acesso pela internet:** o comando acima disponibiliza o jogo apenas na sua máquina/rede local; ele não publica o projeto na internet. Para acesso público, é necessário hospedá-lo em um serviço de páginas estáticas, como GitHub Pages, e configurar a publicação.
+> **Acesso pela internet:** o comando acima disponibiliza o jogo apenas na sua máquina (interface de loopback); ele não publica o projeto na internet. Para acesso público, é necessário hospedá-lo em um serviço de páginas estáticas, como GitHub Pages, e configurar a publicação.
 
 ## Versão alternativa em Lua
 
@@ -46,7 +46,7 @@ A primeira linha exige LÖVE2D 11.x. A segunda exige Lua 5.4 e pode ser executad
 flowchart TD
   subgraph MAPA["Fluxo do projeto"]
     subgraph navegador["Versão web"]
-      Pagina("Canvas e botões<br/>index.html")
+      Pagina("Canvas, botões e status<br/>index.html")
       Js("Controles e renderização<br/>game.js")
       EngineJs("Simulação JavaScript<br/>GameEngine em game.js")
     end
@@ -82,7 +82,7 @@ A versão web usa [HTML](index.html) e [JavaScript](game.js). A versão desktop 
 
 ## Próximas melhorias
 
-- Separar atualização do estado e renderização.
+- Aprofundar a separação de controles, renderização e motor.
 - Ampliar os testes da lógica independente do canvas.
 - Melhorar a acessibilidade e adicionar feedback sonoro opcional.
 

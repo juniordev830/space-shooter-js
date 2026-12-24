@@ -42,10 +42,16 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
     };
   }
   const canvas = { width: 600, height: 400, getContext: () => context };
+  let statusText = "";
+  let announcements = 0;
+  const status = {
+    get textContent() { return statusText; },
+    set textContent(value) { statusText = value; announcements++; }
+  };
   const visibility = {};
   const document = {
     hidden: false,
-    getElementById: id => id === "gameCanvas" ? canvas : buttons[id],
+    getElementById: id => id === "gameCanvas" ? canvas : id === "game-status" ? status : buttons[id],
     addEventListener(event, callback) { visibility[event] = callback; }
   };
   const frames = [];
@@ -56,6 +62,7 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "game.js"), "utf8"), { window, document });
   frames.shift()(1000);
+  assert.equal(status.textContent, "Partida em andamento.");
   buttons["control-left"].handlers.pointerdown({ pointerId: 1, preventDefault() {} });
   frames.shift()(1050);
   assert.ok(positions[1] < positions[0]);
@@ -71,11 +78,13 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
   frames.shift()(1200);
   assert.equal(pause.attributes["aria-pressed"], "true");
   assert.ok(messages.includes("PAUSADO"));
+  assert.equal(status.textContent, "Partida pausada.");
 
   handlers.keydown({ key: "P", repeat: true });
   assert.equal(pause.attributes["aria-pressed"], "true");
   handlers.keydown({ key: "p", repeat: false });
   assert.equal(pause.attributes["aria-pressed"], "false");
+  assert.equal(status.textContent, "Partida em andamento.");
 
   handlers.keydown({ key: "A" });
   frames.shift()(1250);
@@ -110,6 +119,17 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
   pause.handlers.click();
   frames.shift()(1400);
   assert.equal(positions.at(-1), positions[0]);
+  const before = announcements;
+  frames.shift()(1450);
+  assert.equal(announcements, before);
+  for (let timestamp = 1500; timestamp < 301500 && !pause.disabled; timestamp += 50) {
+    frames.shift()(timestamp);
+  }
+  assert.equal(pause.disabled, true);
+  assert.equal(status.textContent, "Fim da partida. Use Reiniciar para jogar novamente.");
+  buttons["control-restart"].handlers.click();
+  assert.equal(pause.disabled, false);
+  assert.equal(status.textContent, "Partida em andamento.");
 });
 
 test("player stays within the canvas bounds", () => {

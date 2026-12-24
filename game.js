@@ -196,9 +196,21 @@
     const pause = document.getElementById("control-pause");
     const restart = document.getElementById("control-restart");
 
+    const status = document.getElementById("game-status");
+    let lastStatus;
     function syncPauseButton() {
-      if (pause) pause.setAttribute("aria-pressed", String(engine.paused));
+      const message = engine.gameOver ? "Fim da partida. Use Reiniciar para jogar novamente."
+        : engine.paused ? "Partida pausada." : "Partida em andamento.";
+      // Live regions announce a state transition once, not every animation frame.
+      if (lastStatus === message) return;
+      lastStatus = message;
+      if (pause) {
+        pause.setAttribute("aria-pressed", String(engine.paused && !engine.gameOver));
+        pause.disabled = engine.gameOver;
+      }
+      if (status && status.textContent !== message) status.textContent = message;
     }
+    syncPauseButton();
 
     function togglePause() {
       if (engine.gameOver) return;
@@ -251,6 +263,7 @@
         right: keys.has("arrowright") || keys.has("d") || pointers.right.size > 0,
         shoot: keys.has(" ") || pointers.shoot.size > 0
       });
+      syncPauseButton();
       drawGame(ctx, engine);
       window.requestAnimationFrame(frame);
     }

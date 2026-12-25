@@ -10,13 +10,13 @@ Jogo em HTML5 Canvas, com movimento, tiros, colisões e pontuação.
 
 ## Verificar localmente
 
-Abrir `index.html` no navegador ou iniciar `python -m http.server 8000`; conferir como executar `game.test.js` no próprio arquivo de testes.
+Abrir `index.html` no navegador ou iniciar `python -m http.server 8000 --bind 127.0.0.1`; executar `node --test game.test.js`. Para a variante desktop, execute `lua5.4 love2d/test_engine.lua` a partir da raiz.
 
 Use dados fictícios e registre no PR o comando, ambiente e resultado observado. Para projetos sem runtime instalado, marque a verificação como pendente em vez de afirmar que passou.
 
 ## Casos de regressão a cobrir
 
-Testar disparos simultâneos, reinício após game over, teclas mantidas pressionadas, toque no celular e colisões em resoluções diferentes.
+Além dos testes automatizados, confira o reinício com direção por teclado e ponteiro ativos: a partida deve recomeçar sem herdar entradas, inclusive eventos de repetição da tecla. Solte e pressione novamente para mover. Confira toque, foco e mudança de aba no navegador.
 
 ## Limitações e próximo incremento
 

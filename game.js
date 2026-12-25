@@ -219,6 +219,7 @@
     }
 
     function resetGame() {
+      clearControls();
       engine.reset();
       syncPauseButton();
     }
@@ -233,6 +234,8 @@
       if (key === " " && event.target?.closest?.("button")) return;
 
       if (["arrowleft", "arrowright", " "].includes(key)) event.preventDefault();
+      // A repeat from a key held through restart or focus loss is not a fresh press.
+      if (event.repeat && !keys.has(key)) return;
       keys.add(key);
       if (key === "r" && engine.gameOver) resetGame();
       if (key === "p" && !event.repeat) togglePause();

@@ -69,9 +69,16 @@ test("browser controls keep pause, keyboard and touch in sync", () => {
   buttons["control-left"].handlers.pointerup({ pointerId: 1 });
   frames.shift()(1100);
   assert.equal(positions[2], positions[1]);
+  // Restart must discard inputs already held in the previous round.
+  handlers.keydown({ key: "D" });
+  buttons["control-right"].handlers.pointerdown({ pointerId: 9, preventDefault() {} });
   buttons["control-restart"].handlers.click();
+  handlers.keydown({ key: "D", repeat: true });
   frames.shift()(1150);
   assert.equal(positions[3], positions[0]);
+
+  handlers.keyup({ key: "D" });
+  buttons["control-right"].handlers.pointerup({ pointerId: 9 });
 
   const pause = buttons["control-pause"];
   pause.handlers.click();

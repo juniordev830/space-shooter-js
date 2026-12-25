@@ -8,7 +8,7 @@ Protótipo de jogo em navegador usando HTML5 Canvas e JavaScript puro, com uma *
 
 O jogo inclui movimento lateral, disparos com intervalo, inimigos, colisões, pontuação, três vidas e reinício após game over. A dificuldade aumenta gradualmente conforme a pontuação.
 
-Em celulares e tablets, mantenha pressionados os botões de movimento e de disparo na tela. O botão Pausa suspende ou retoma a partida. No teclado, pressione P uma vez para alternar a pausa. O botão Reiniciar começa uma nova partida. No navegador, trocar de aba pausa a partida e solta os controles pressionados. Ao voltar, use P ou Pausa para continuar. Um aviso textual acessível comunica o estado da partida (em andamento, pausada ou encerrada) sem anunciar cada quadro. A pausa fica indisponível após o fim; Reiniciar permanece disponível. A navegação visual da partida ainda depende do canvas.
+Em celulares e tablets, mantenha pressionados os botões de movimento e de disparo na tela. O botão Pausa suspende ou retoma a partida. No teclado, pressione P uma vez para alternar a pausa. O botão Reiniciar começa uma nova partida, liberando os controles mantidos na partida anterior. Pressione novamente a tecla ou o botão de direção para voltar a mover. No navegador, trocar de aba pausa a partida e solta os controles pressionados. Ao voltar, use P ou Pausa para continuar. Um aviso textual acessível comunica o estado da partida (em andamento, pausada ou encerrada) sem anunciar cada quadro. A pausa fica indisponível após o fim; Reiniciar permanece disponível. A navegação visual da partida ainda depende do canvas.
 
 ## Executar
 
@@ -47,7 +47,7 @@ flowchart TD
   subgraph MAPA["Fluxo do projeto"]
     subgraph navegador["Versão web"]
       Pagina("Canvas, botões e status<br/>index.html")
-      Js("Controles e renderização<br/>game.js")
+      Js("Controles, reinício e renderização<br/>game.js")
       EngineJs("Simulação JavaScript<br/>GameEngine em game.js")
     end
     subgraph desktop["Versão LÖVE2D"]
@@ -94,7 +94,7 @@ Com Node.js 20 ou superior, execute:
 node --test game.test.js
 ```
 
-Projeto experimental em evolução.
+Projeto experimental em evolução. Não há dependências externas para executar a versão web. Não há licença explícita para redistribuição comercial neste repositório; consulte o proprietário antes de distribuir. O funcionamento gráfico no LÖVE2D e a acessibilidade integral do canvas ainda precisam de validação.
 
 ## Validação e manutenção
 
